@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+
+# 本地数据文件（首次启动自动生成种子数据）
+backend/data/
+.e2e-data/
+
+# 测试产物
+playwright-report/
+test-results/
+coverage/
+.vite/

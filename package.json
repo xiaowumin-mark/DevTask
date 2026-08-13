@@ -1,0 +1,36 @@
+{
+  "name": "devtask",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevTask —— 本地开发任务管理器（Vue 3 + Node.js 全栈示例项目）",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "dev": "npm run build -w @devtask/shared && concurrently -k -n shared,api,web -c blue,green,magenta \"npm:dev:shared\" \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:shared": "npm run watch -w @devtask/shared",
+    "dev:backend": "npm run dev -w @devtask/backend",
+    "dev:frontend": "npm run dev -w @devtask/frontend",
+    "build": "npm run build -w @devtask/shared && npm run build -w @devtask/backend && npm run build -w @devtask/frontend",
+    "test": "npm run build -w @devtask/shared && npm run test -w @devtask/shared && npm run test -w @devtask/backend && npm run test -w @devtask/frontend",
+    "test:e2e": "npm run build -w @devtask/shared && npm run build -w @devtask/backend && playwright test",
+    "e2e:install": "playwright install chromium",
+    "lint": "eslint shared backend frontend e2e scripts playwright.config.ts --ext .ts,.vue,.mjs,.cjs",
+    "typecheck": "npm run typecheck -w @devtask/shared && npm run typecheck -w @devtask/backend && npm run typecheck -w @devtask/frontend"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-vue": "^9.32.0",
+    "typescript": "^5.6.3",
+    "vue-eslint-parser": "^9.4.3"
+  }
+}
